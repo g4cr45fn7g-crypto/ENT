@@ -1,0 +1,106 @@
+import { cookies } from "next/headers";
+
+export type Lang = "ru" | "kk";
+export const LANG_COOKIE = "ent_lang";
+
+export async function currentLang(): Promise<Lang> {
+  const store = await cookies();
+  return store.get(LANG_COOKIE)?.value === "kk" ? "kk" : "ru";
+}
+
+const dict = {
+  ru: {
+    appName: "ЕНТ AI",
+    dashboard: "Мой кабинет",
+    newTest: "Новый тест",
+    login: "Войти",
+    register: "Регистрация",
+    logout: "Выйти",
+    email: "Эл. почта",
+    password: "Пароль",
+    name: "Имя",
+    hello: "Привет",
+    progress: "Прогресс по предметам",
+    recentAttempts: "Последние тесты",
+    weakTopics: "Слабые темы",
+    noAttempts: "Вы ещё не прошли ни одного теста. Начните с тренировки!",
+    startPractice: "Тренировка по предмету",
+    startMock: "Пробный ЕНТ",
+    subject: "Предмет",
+    questions: "вопросов",
+    minutes: "мин",
+    score: "Балл",
+    accuracy: "Точность",
+    date: "Дата",
+    result: "Результат",
+    correctOf: "правильных из",
+    aiExplain: "Объяснить с ИИ",
+    aiLoading: "ИИ готовит объяснение…",
+    yourAnswer: "Ваш ответ",
+    correctAnswer: "Правильный ответ",
+    notAnswered: "Нет ответа",
+    finish: "Завершить тест",
+    next: "Далее",
+    prev: "Назад",
+    timeLeft: "Осталось",
+    mockHint: "Формат ЕНТ: 3 обязательных предмета + 2 профильных на выбор.",
+    chooseProfile: "Выберите 2 профильных предмета",
+    start: "Начать",
+    projected: "Прогноз балла ЕНТ",
+    goal: "Цель",
+    open: "Открыть",
+    all: "Все предметы",
+    topic: "Тема",
+    practiceHint: "Короткая тренировка по одному предмету — быстрый способ прокачать слабые темы.",
+  },
+  kk: {
+    appName: "ҰБТ AI",
+    dashboard: "Менің кабинетім",
+    newTest: "Жаңа тест",
+    login: "Кіру",
+    register: "Тіркелу",
+    logout: "Шығу",
+    email: "Эл. пошта",
+    password: "Құпиясөз",
+    name: "Аты",
+    hello: "Сәлем",
+    progress: "Пәндер бойынша прогресс",
+    recentAttempts: "Соңғы тесттер",
+    weakTopics: "Әлсіз тақырыптар",
+    noAttempts: "Сіз әлі бірде-бір тест тапсырған жоқсыз. Жаттығудан бастаңыз!",
+    startPractice: "Пән бойынша жаттығу",
+    startMock: "Байқау ҰБТ",
+    subject: "Пән",
+    questions: "сұрақ",
+    minutes: "мин",
+    score: "Балл",
+    accuracy: "Дәлдік",
+    date: "Күні",
+    result: "Нәтиже",
+    correctOf: "дұрыс, барлығы",
+    aiExplain: "AI түсіндірмесі",
+    aiLoading: "AI түсіндірме дайындап жатыр…",
+    yourAnswer: "Сіздің жауабыңыз",
+    correctAnswer: "Дұрыс жауап",
+    notAnswered: "Жауап жоқ",
+    finish: "Тестті аяқтау",
+    next: "Келесі",
+    prev: "Артқа",
+    timeLeft: "Қалды",
+    mockHint: "ҰБТ форматы: 3 міндетті пән + таңдау бойынша 2 бейіндік пән.",
+    chooseProfile: "2 бейіндік пәнді таңдаңыз",
+    start: "Бастау",
+    projected: "ҰБТ балының болжамы",
+    goal: "Мақсат",
+    open: "Ашу",
+    all: "Барлық пәндер",
+    topic: "Тақырып",
+    practiceHint: "Бір пән бойынша қысқа жаттығу — әлсіз тақырыптарды жақсартудың жылдам жолы.",
+  },
+} as const;
+
+export type Dict = Record<keyof (typeof dict)["ru"], string>;
+
+export function t(lang: Lang): Dict {
+  return dict[lang];
+}
